@@ -1,5 +1,8 @@
-Project Gate: system for unlocking doors using RFID cards
-=========================================================
+Project Gate
+============
+
+System for unlocking doors using RFID cards
+-------------------------------------------
 
 This project aims to create a system for our university that will allow ISICs or
 ITICs to be used for accessing doors. We will provide a complete system for
@@ -10,6 +13,6 @@ Start here:
 -----------
 
 - [[Architecture]]
-- [[Data Model]] (do not read this yet)
+- [[Data Model]]
 - [[Controller Behavior]]
 - [[Controller ↔ Server Protocol]]
