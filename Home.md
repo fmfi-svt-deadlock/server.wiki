@@ -16,3 +16,4 @@ Start here:
 - [[Data Model]]
 - [[Controller Behavior]]
 - [[Controller ↔ Server Protocol]]
+- [[Controller ↔ Reader Protocol]]
