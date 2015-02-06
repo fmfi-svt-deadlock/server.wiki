@@ -12,6 +12,13 @@
 * Controller sends commands, client sends only responses. Every command generates a response. (With the exception of an ATR packet)
 * Checksum byte in the packet is XOR of all other bytes in the packet.
 
+### Hardware layer
+
+Controller communicates with the reader through an USART bus with the following settings:
+
+  * **Baud rate:** 19 200 bauds
+  * **Frame format:** 1 start bit, 8 data bits, even parity, 1 stop bit
+
 ### Packet format
 
     |  ID  |  Len  |     …   DATA   …     | Checksum |
