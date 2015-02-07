@@ -21,7 +21,7 @@ General
   | payload           | variable |
 
   where:
-  - protocol version: 0x8001
+  - protocol version: 0x0001
   - controller ID: unique identifier of the controller (in the format of a MAC address) -- sender or intended recipient
   - nonce: instance identifier -- matches reply to request; *must be globally unique per device*; for request the last bit must be 0 and for reply 1.
   - payload: message body (more below); [[encrypted|Controller ↔ Server Protocol#payload-encryption]]
