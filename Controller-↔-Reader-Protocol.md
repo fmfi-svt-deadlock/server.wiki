@@ -11,6 +11,7 @@
 * Communication consists of packets
 * Controller sends commands, client sends only responses. Every command generates a response. (With the exception of an ATR packet)
 * Checksum byte in the packet is XOR of all other bytes in the packet.
+* If numeric values larger than 1 byte are transmitted their endianness shall be little-endian
 
 ### Hardware layer
 
