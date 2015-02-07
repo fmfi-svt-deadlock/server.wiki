@@ -10,7 +10,7 @@ General
 - every client request receives an explicit reply with content (and if there is no reply, the request should be re-sent)
 - a nonce is included that identifies a message, it is used to match reply to request (and for crypto)
 - UDP is used
-- everything is little-endian, LSB first
+- everything is LSB first, little-endian, with the exception of IDs/MAC addresses, as with MAC addresses network byte order is usually used
 - request/reply format (fits into one UDP packet):
 
   | message           |          |
