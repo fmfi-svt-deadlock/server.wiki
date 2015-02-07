@@ -11,9 +11,9 @@ General
 - a nonce is included that identifies a message, it is used to match reply to request (and for crypto)
 - UDP is used
 - everything is LSB first, little-endian, with the exception of IDs/MAC addresses, as with MAC addresses network byte order is usually used
-- request/reply format (fits into one UDP packet):
+- request/reply format (fits into one UDP packet, max length **TODO**):
 
-  | message           |          |
+  | packet            |          |
   |-------------------|---------:|
   | protocol version  | 2B       |
   | controller ID     | 6B       |
