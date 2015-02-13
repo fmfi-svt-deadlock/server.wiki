@@ -29,13 +29,13 @@ Controller communicates with the reader through an USART bus with the following 
 
 ---
 
-  * **_Name:_** _Rx error_
+  * **_Name:_** _Invalid packet_
   * **ID:** `0x00`
-  * **Length:** 0
+  * **Length:** None
   * **Data:** None
-  * **Description:** Incorrect / incomplete packet was received. A retransmission of the last packet must follow. If another Rx error is received as a response communication shall be terminated and no further communication should be attempted for the duration of the Response timeout.
+  * **Description:** Universal answer to the packet with unknown id or to a packet which is not acceptable in the current state.
   * **Allowed:** Always
-  * **Direction:** R ↔ C
+  * **Direction:** R → C
 
 ---
 
@@ -123,8 +123,18 @@ Controller communicates with the reader through an USART bus with the following 
 
 ---
 
-  * **_Name:_** _ACK / Status_
+  * **_Name:_** _Set LED_
   * **ID:** `0x09`
+  * **Length:** 1
+  * **Data:** LED status
+  * **Description:** Changes state of the LEDs. Format of data byte is the same as the corresponding byte in _ACK / Status packet_.
+  * **Allowed:** Normal, Degraded
+  * **Direction:** R ← C
+
+---
+
+  * **_Name:_** _ACK / Status_
+  * **ID:** `0x0A`
   * **Length:** 4
   * **Data:**
     * System status byte
@@ -142,16 +152,6 @@ Controller communicates with the reader through an USART bus with the following 
   * **Description:** This packet reports status of the Reader, and also serves as a general ACK response from the Reader. This is also the first packet which will be sent by the reader after it has executed the main firmware (virtually serving as a response to the _Continue boot packet_).
   * **Allowed:** Normal, Degraded
   * **Direction:** R → C
-
----
-
-  * **_Name:_** _Set LED_
-  * **ID:** `0x0A`
-  * **Length:** 1
-  * **Data:** LED status
-  * **Description:** Changes state of the LEDs. Format of data byte is the same as the corresponding byte in _ACK / Status packet_.
-  * **Allowed:** Normal, Degraded
-  * **Direction:** R ← C
 
 ---
 
@@ -188,13 +188,13 @@ Controller communicates with the reader through an USART bus with the following 
 
 ---
 
-  * **_Name:_** _Invalid packet_
+  * **_Name:_** _Rx error_
   * **ID:** `0xFF`
-  * **Length:** None
+  * **Length:** 0
   * **Data:** None
-  * **Description:** Universal answer to the packet with unknown id or to a packet which is not acceptable in the current state.
+  * **Description:** Incorrect / incomplete packet was received. A retransmission of the last packet must follow. If another Rx error is received as a response communication shall be terminated and no further communication should be attempted for the duration of the Response timeout.
   * **Allowed:** Always
-  * **Direction:** R → C
+  * **Direction:** R ↔ C
 
 ---
 
