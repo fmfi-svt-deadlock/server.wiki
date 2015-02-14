@@ -135,7 +135,7 @@ Controller communicates with the reader through an USART bus with the following 
 
   * **_Name:_** _ACK / Status_
   * **ID:** `0x0A`
-  * **Length:** 4
+  * **Length:** 3
   * **Data:**
     * System status byte
        * **[0]:** RFID Module error flag
