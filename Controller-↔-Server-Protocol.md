@@ -11,6 +11,7 @@ General
 - a nonce is included that identifies a message, it is used to match reply to request (and for crypto)
 - UDP is used
 - everything is little-endian, with the exception of IDs/MAC addresses, as with MAC addresses network byte order is usually used
+- if something is wrong with a packet, (the error should be logged and) the packet should be dropped
 - request/reply format (fits into one UDP packet, max length **TODO**):
 
   | packet            |          |
