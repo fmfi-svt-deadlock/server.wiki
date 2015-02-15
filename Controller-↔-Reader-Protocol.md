@@ -125,7 +125,7 @@ Controller communicates with the reader through an USART bus with the following 
   * **Length:** 0
   * **Data:** None
   * **Description:** Gets status of the Reader.
-  * **Allowed:** Normal, Degraded
+  * **Allowed:** Normal
   * **Direction:** R ← C
 
 ---
@@ -135,18 +135,15 @@ Controller communicates with the reader through an USART bus with the following 
   * **Length:** 1
   * **Data:** LED status
   * **Description:** Changes state of the LEDs. Format of data byte is the same as the corresponding byte in _ACK / Status packet_.
-  * **Allowed:** Normal, Degraded
+  * **Allowed:** Normal
   * **Direction:** R ← C
 
 ---
 
   * **_Name:_** _ACK / Status_
   * **ID:** `0x0A`
-  * **Length:** 3
+  * **Length:** 2
   * **Data:**
-    * System status byte
-       * **[0]:** RFID Module error flag
-       * **[1:7]:** Error code
     * LED status byte
        * **[0]:** RED
        * **[1]:** GREEN
@@ -157,7 +154,7 @@ Controller communicates with the reader through an USART bus with the following 
        * `0xFF`: Infinite loop playback
        * Other: Number of remaining tones
   * **Description:** This packet reports status of the Reader, and also serves as a general ACK response from the Reader. This is also the first packet which will be sent by the reader after it has executed the main firmware (virtually serving as a response to the _Continue boot packet_).
-  * **Allowed:** Normal, Degraded
+  * **Allowed:** Normal
   * **Direction:** R → C
 
 ---
@@ -170,7 +167,7 @@ Controller communicates with the reader through an USART bus with the following 
     * Bytes 4k+2 and 4k+3: Length of the tone
     * Bytes 4n+1 (the last one): 0x01 Loop forever
   * **Description:**  Instructs Reader to beep `n` (`n ≤ 8`) tones in sequence. This packet cancels any beeping currently in progress, and is followed immediately by ACK / Status. Frequency of the tone is in Hz (0 means silence). Length is the length of the tone in milliseconds.
-  * **Allowed:** Normal, Degraded
+  * **Allowed:** Normal
   * **Direction:** R ← C
 
 ---
