@@ -166,10 +166,10 @@ Controller communicates with the reader through an USART bus with the following 
   * **ID:** `0x0B`
   * **Length:** 4n+1 (n <= 8)
   * **Data:**
-    * Bytes 4k+0 and 4k+1: Period of the tone
+    * Bytes 4k+0 and 4k+1: Frequency of the tone
     * Bytes 4k+2 and 4k+3: Length of the tone
     * Bytes 4n+1 (the last one): 0x01 Loop forever
-  * **Description:**  Instructs Reader to beep `n` (`n ≤ 8`) tones in sequence. This packet cancels any beeping currently in progress, and is followed immediately by ACK / Status. Period is the period of the tone in microseconds (0 means silence). Length is the length of the tone in milliseconds.
+  * **Description:**  Instructs Reader to beep `n` (`n ≤ 8`) tones in sequence. This packet cancels any beeping currently in progress, and is followed immediately by ACK / Status. Frequency of the tone is in Hz (0 means silence). Length is the length of the tone in milliseconds.
   * **Allowed:** Normal, Degraded
   * **Direction:** R ← C
 
