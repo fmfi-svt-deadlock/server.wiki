@@ -52,7 +52,8 @@ Request types
 
 **TODO** more details on error responses
 
-Note: ISIC IDs are represented as "Pascal strings" null-padded to 12B: `id[0]` is the length of this ISIC's ID, `id[1]..id[id[0]]` is the ISIC number and the rest is 0's. This is to overcome the problem of multiple ISIC versions with varied ID sizes.
+### Note: ISIC IDs representation
+As different ISIC card versions have different ID lengths (and IDs can contain arbitrary bytes), ISIC IDs are represented as "Pascal strings" null-padded to 12B: `id[0]` is the length of this ISIC's ID, `id[1]..id[id[0]]` is the ISIC number and the rest is 0's.
 
 #### `PING`
 send current device status; get server time, current DB and FW versions, state
