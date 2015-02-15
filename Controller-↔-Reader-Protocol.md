@@ -25,6 +25,13 @@ Controller communicates with the reader through an USART bus with the following 
     Field:  |  ID  |  Len  |     …   DATA   …     | Checksum |
     Length: |  1   |   1   |     Len (max 128)    |     1    |
 
+### Communication timing
+
+  * **Receive timeout**: This is the maximal time it could take to transmit a packet. It is measured from the moment the first byte was received. If the whole packet doesn't arrive within this time interval, the packet is considered corrupted (see packet `0xFF`).
+    * _Receive timeout shall be 90ms_
+  * **Response timeout**: This is the maximal time it could take a Reader to start sending a response. It is measured by the controller from the moment the last byte of a packet was transmitted, to the moment the first byte of a response is received. If the Reader won't start sending a response withing this time interval, it is considered unresponsive and _shall be reset_.
+    * _Response timeout shall be 500ms_
+
 ### Packets
 
 ---
@@ -192,7 +199,7 @@ Controller communicates with the reader through an USART bus with the following 
   * **ID:** `0xFF`
   * **Length:** 0
   * **Data:** None
-  * **Description:** Incorrect / incomplete packet was received. A retransmission of the last packet must follow. If another Rx error is received as a response communication shall be terminated and no further communication should be attempted for the duration of the Response timeout.
+  * **Description:** Incorrect / incomplete packet was received. A retransmission of the last packet by the Controller **may** follow if the Reader sent the _Rx error_ packet. A retransmission of the last non-_Rx error_ packet **must** follow if the Controller sent the _Rx error_ packet. If the **Controller** receives another _Rx error_ packet as a response to the _Rx packet_ it has sent, receives a corrupted packet again or receives no response it shall **try 2 more times** to get the original packet by transmitting _Rx error_. If even the third response is corrupted, the link shall be deemed unstable, and the Reader shall be reset. If this situation occurs again immediately after the Reader reset, communication between the Reader and the Controller should cease.
   * **Allowed:** Always
   * **Direction:** R ↔ C
 
