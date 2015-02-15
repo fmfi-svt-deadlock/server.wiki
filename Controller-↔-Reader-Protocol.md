@@ -22,8 +22,8 @@ Controller communicates with the reader through an USART bus with the following 
 
 ### Packet format
 
-    |  ID  |  Len  |     …   DATA   …     | Checksum |
-    | 0x01 | 0x01  |         Len          |   0x01   |
+    Field:  |  ID  |  Len  |     …   DATA   …     | Checksum |
+    Length: |  1   |   1   |     Len (max 128)    |     1    |
 
 ### Packets
 
@@ -170,7 +170,7 @@ Controller communicates with the reader through an USART bus with the following 
 
   * **_Name:_** _RFID Send_
   * **ID:** `0x0C`
-  * **Length:** n (max 256)
+  * **Length:** n (max 128)
   * **Data:** Bytes to send to the RFID module
   * **Description:** Instructs Reader to send the following bytes to the RFID Module.
   * **Allowed:** Normal
@@ -180,7 +180,7 @@ Controller communicates with the reader through an USART bus with the following 
 
   * **_Name:_** _RFID Send complete_
   * **ID:** `0x0D`
-  * **Length:** n (max 256)
+  * **Length:** n (max 128)
   * **Data:** Bytes received from the RFID module
   * **Description:** This serves as a response to _RFID Send_. It contains data received from the reader module during the transmission. The length will be the same as the length of the _RFID Send_ packet because SPI receives one byte for every byte it sends.
   * **Allowed:** Normal
