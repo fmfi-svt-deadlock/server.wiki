@@ -5,14 +5,14 @@ General
 -------
 
 - term: *message*: a single instance of the protocol (i.e. conceptually one "connection" -- exchange of specific information)  
-  client request → server reply
+  client request → server response
 - for all message types: client initiates communication; server is entirely stateless
-- every client request receives an explicit reply with content (and if there is no reply, the request should be re-sent)
-- a nonce is included that identifies a message, it is used to match reply to request (and for crypto)
+- every client request receives an explicit response with content (and if there is no response, the request should be re-sent)
+- a nonce is included that identifies a message, it is used to match response to request (and for crypto)
 - UDP is used
 - everything is little-endian, with the exception of IDs/MAC addresses, as with MAC addresses network byte order is usually used
 - if something is wrong with a packet, (the error should be logged and) the packet should be dropped
-- request/reply format (fits into one UDP packet, max length **TODO**):
+- request/response format (fits into one UDP packet, max length **TODO**):
 
   | packet            |          |
   |-------------------|---------:|
@@ -24,7 +24,7 @@ General
   where:
   - protocol version: 0x0001
   - controller ID: unique identifier of the controller (in the format of a MAC address) -- sender or intended recipient
-  - nonce: instance identifier -- matches reply to request; *must be globally unique per device*; reply nonce is `request_nonce ^ 0x1` (i.e. negate the last bit -- @uniqueness)
+  - nonce: instance identifier -- matches response to request; *must be globally unique per device*; response nonce is `request_nonce ^ 0x1` (i.e. negate the last bit -- @uniqueness)
   - payload: message body (more below); [[encrypted|Controller ↔ Server Protocol#payload-encryption]]
 
 Message body format
@@ -37,9 +37,9 @@ Message body format
 | request type | 1B       |
 | data         | variable |
 
-### Reply
+### Response
 
-| reply        |          |
+| response     |          |
 |--------------|---------:|
 | request type | 1B       |
 | status       | 1B       |
@@ -98,10 +98,10 @@ where
    array of (ISIC IDs, states) where something has changed from `version_from` to `version_to`: `[(CardID, StateBits)]`, sorted by `CardID` asc; for `version_from = 0x0` (by definition) returns the whole database
 
 ##### Response
-| XFER         | OK |
-|--------------|---:|
-| length       | 2B |
-| blob   | variable |
+| XFER         | OK       |
+|--------------|---------:|
+| length       | 2B       |
+| blob         | variable |
 
  where length is the actual content length, which may be less than requested or 0 if end of file was reached.
 
@@ -127,7 +127,7 @@ OR
 
 Bad request, **TODO details**
 
-For the same XFER request, the server must always return the same data, or reply with an error if that is not possible (so that failover ⇏ inconsistency).
+For the same XFER request, the server must always return the same data, or response with an error if that is not possible (so that failover ⇏ inconsistency).
 
 #### `OPEN`
 ask whether we should open the door to this ISIC
