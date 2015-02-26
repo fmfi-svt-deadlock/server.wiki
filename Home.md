@@ -11,11 +11,29 @@ Architecture
 
 [[architecture.png]]
 
-Start here:
------------
+[[Larger version|architecture.png]]
 
-- [[Architecture]]
-- [[Data Model]]
-- [[Controller Behavior]]
-- [[Controller ↔ Server Protocol]]
-- [[Controller ↔ Reader Protocol]]
+### Server
+
+centralized "manager" of the rest of the system:
+  - database storing info about who can open which door (for details see [[Data Model]])
+  - compiles the access rules into something the devices can use, pushes these to the devices
+  - auxiliary functions: firmware updates, current time ("NTP")
+  - stores logs from devices
+
+### Controller
+
+given a Card ID, decides whether to open the door
+  - controls a single door
+  - communicates with the server (gets access rules, sends logs) and one or two readers
+    - See [[Controller ↔ Server Protocol]]
+  - can make decisions offline -- when the server is inaccessible but the controller is still powered, its door functions (Model B only)
+  - [[Controller]] (TODO, describes what controller is, its internal architecture and differences between Model A and B)
+  - [[Controller Behavior]]
+
+### Reader
+
+the ISIC reader ("the box")
+  - user-visible -- provides the user interface
+  - allows Controller to communicate with the Card 
+  - more (probably one or two) of them can be connected to one controller (e.g. inside and outside). See [[Controller ↔ Reader Protocol]]
