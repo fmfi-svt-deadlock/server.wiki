@@ -41,7 +41,7 @@ MCU used in the Reader variant is STM32F052 model, the one used in Reader+ varia
 
 The Reader software is powered by [ChibiOS](http://www.chibios.org/). This ensures the portability of code, as ChibiOS has a rather good Hardware Abstraction Layer. The Reader application is event-based and composed of several threads:
 
-(TODO image)
+[[reader-sw-arch.png]]
 
 ### ChibiOS-provided facilities
 
