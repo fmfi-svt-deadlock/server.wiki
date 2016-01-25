@@ -1,3 +1,5 @@
+[[Home]]
+
 ## Components
 - [[Server]]
 - [[Controller]]
@@ -6,3 +8,6 @@
 ## Protocols
 - [[Controller ↔ Server Protocol]]
 - [[Controller ↔ Reader Protocol]]
+
+## Misc
+- [[Hardware testing library]]
