@@ -78,7 +78,7 @@ Other server-related repositories do not exist yet.
 ### Reader
 
   - [`reader-hw`](https://github.com/fmfi-svt-deadlock/reader-hw). Schematics and PCB design of the Reader.
-  - [`reader-sw`](ttps://github.com/fmfi-svt-deadlock/reader-sw). Software for the Reader.
+  - [`reader-sw`](https://github.com/fmfi-svt-deadlock/reader-sw). Software for the Reader.
   - [`libreader.py`](https://github.com/fmfi-svt-deadlock/libreader.py). This is a Python library for interfacing with the Reader. It was made for the temporary controller, bud will be kept up-to-date as it allows almost any Python-capable system to use the Reader. It also allows for easier debugging and development of the Reader.
 
 ### Utilities
