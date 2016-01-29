@@ -24,6 +24,10 @@ This bootloader is written in the Read Only Memory of the MCU, therefore chances
 
 If some component of the Reader fails the reader enters a 'Failure mode'. It sets its UI appropriately (blinking RED led for example) and attempts to inform the Controller about the situation. It then will wait to be reset, reflashed, repaired or removed.
 
+#### Communication outage
+
+Communication outage is a special failure mode where the Reader has detected a problem in the communication with the Controller. The Reader will try to notify the Controller about the condition (communication from Reader to Controller may still be working). It will then do nothing, waiting the Controller to reset it.
+
 ## Reader hardware
 
 The reader is a small board powered by a [STM32F0](www.st.com/stm32f0)-series microcontroller. It is equipped with [MFRC522](http://www.nxp.com/products/identification-and-security/nfc-and-reader-ics/nfc-frontend-solutions/standard-3v-mifare-reader-solution:MFRC522) module for reading cards.
@@ -74,3 +78,21 @@ It generates events that card reading was successful.
 This driver drives the LEDs and the Speaker. This driver is capable of playing sound samples, not only beeping, as it controls the DAC that the speaker is connected to. It can also measure voltage the amplifier is supplied with and adjust volume accordingly. It listens to events to update the UI state.
 
 UI states corresponding to different situations are also defined in this driver.
+
+#### UI states
+
+##### `state_failure`
+
+Both red LEDs are blinking. This is the state UI is in after reset. As soon as Controller initiates the Reader, the UI state changes to `state_idle`. If the Controller has not yet initiated communication it may be malfunctioning, so we are notifying user of the failure.
+
+##### `state_idle`
+
+This is a normal waiting state for the Reader. Red LED1 is on.
+
+##### `state_open`
+
+Green LED2 is on, associated with a long high-pitch beep.
+
+##### `state_deny`
+
+Red LED2 is blinking, associated with 3 shorter beeps on a lower frequency.
