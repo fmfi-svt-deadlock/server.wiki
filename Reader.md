@@ -30,6 +30,8 @@ Communication outage is a special failure mode where the Reader has detected a p
 
 ## Reader hardware
 
+(Meta: This is a generic documentation that will likely apply to all Reader boards. For board-specific documentation see [[Reader board revA]]).
+
 The reader is a small board powered by a [STM32F0](www.st.com/stm32f0)-series microcontroller. It is equipped with [MFRC522](http://www.nxp.com/products/identification-and-security/nfc-and-reader-ics/nfc-frontend-solutions/standard-3v-mifare-reader-solution:MFRC522) module for reading cards.
 It contains 2 bicolor leds and speaker with amplifier. Its primary communication interface is a RS-232 based serial line which it uses to connect to the Controller. For more information about this interface, please consult [[Controller ↔ Reader Protocol]].
 
