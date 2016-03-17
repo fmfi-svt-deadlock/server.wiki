@@ -25,7 +25,7 @@ General
   - protocol version: 0x0001
   - controller ID: unique identifier of the controller (in the format of a MAC address) -- sender or intended recipient
   - nonce: instance identifier -- matches response to request; *must be globally unique per device*; response nonce is `request_nonce ^ 0x1` (i.e. negate the last bit -- @uniqueness)
-  - payload: message body (more below); [[encrypted|Controller ↔ Server Protocol#payload-encryption]]
+  - payload: message body (more below); [[encrypted|#payload-encryption]]
 
 Message body format
 -------------------
